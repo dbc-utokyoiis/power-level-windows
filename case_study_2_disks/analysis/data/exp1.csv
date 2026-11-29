@@ -1,0 +1,25 @@
+# Exp 2-A: one dispatcher, MPL 2, trace seed 1 (30 queries), 28 HDDs in 4 power domains. One row per run.
+# Main reference: Rq = mean response of the same query over the 3 runs of L; AC energy vs the mean of the 3 L runs (606.2 kJ).
+# *_B1 columns: reference is L run 1 (B1, 604.5 kJ) for both Rq and AC energy.
+# over_eps02 / over_eps05: queries (of 30) with response - Rq > eps * Rq (eps = 0.2 / 0.5). Figure: x = over_eps02 (filled) and over_eps05 (hollow), y = ac_pct_vs_Lmean.
+# plot_fig3a: 1 = plotted (one mark pair per run), 0 = reference only (T30 run 0). The first row of a method carries its name. gate_wait: domain-ready gate waits (independent of Rq). Notice-sweep runs: notice.csv.
+method,run,run_dir,plot_fig3a,ac_kJ,ac_pct_vs_Lmean,over_eps02,over_eps05,ac_pct_vs_B1,over_eps02_B1,over_eps05_B1,gate_waits_n,gate_wait_s,gate_wait_max_s,W10,mean_resp_s,above_idle_kJ,rapl_pkg_kJ,note
+L,B1,s1g60_x28e1_L_s1,1,604.5,-0.3,0,0,0.0,0,0,0,0.0,0.0,0,29.0,102.6,127.0,
+L,r2,s1g60_x28e1_L_s1_r2,1,606.4,0.0,0,0,0.3,7,1,0,0.0,0.0,0,31.5,103.9,128.3,
+L,r3,s1g60_x28e1_L_s1_r3,1,607.7,0.2,3,0,0.5,7,3,0,0.0,0.0,0,32.0,65.8,129.3,pre-idle 290 W (apt-daily.timer): above_idle_kJ not usable (post-idle only: about 104 kJ)
+T,1,s1g60_x28e1_T_s1,1,537.4,-11.4,26,24,-11.1,26,24,27,743.8,51.1,27,60.0,28.4,131.8,
+T,2,s1g60_x28e1_T_s1_r2,1,538.5,-11.2,27,25,-10.9,27,24,27,741.3,45.6,27,60.1,31.8,131.4,
+T,3,s1g60_x28e1_T_s1_r3,1,542.3,-10.5,27,25,-10.3,26,26,27,746.2,46.1,27,61.7,34.2,134.1,
+D,1,s1g60_x28e1_D_s1,1,514.3,-15.2,28,27,-14.9,29,24,25,752.1,56.6,24,63.8,5.6,107.0,
+D,2,s1g60_x28e1_D_s1_r2,1,513.8,-15.2,28,26,-15.0,29,24,26,752.5,57.1,25,63.8,4.3,106.7,
+Ddk,1,s1g60_x28e1_Ddk_s1,1,539.3,-11.0,3,0,-10.8,6,3,4,13.5,10.5,1,31.5,36.3,130.5,
+Ddk,2,s1g60_x28e1_Ddk_s1_r2,1,537.2,-11.4,3,0,-11.1,6,3,4,13.0,10.5,1,31.4,34.1,128.1,
+Ddk,3,s1g60_x28e1_Ddk_s1_r3,1,542.0,-10.6,2,2,-10.3,5,3,3,12.5,10.5,1,31.2,36.9,131.4,
+Dk,1,s1g60_x28e1_Dk_s1,1,517.2,-14.7,11,3,-14.5,13,4,4,13.0,10.5,1,35.2,15.1,107.3,
+Dk,2,s1g60_x28e1_Dk_s1_r2,1,519.7,-14.3,11,3,-14.0,12,4,3,12.0,10.5,1,35.7,15.2,107.0,
+Dc,1,s1g60_x28e1_Dc_s1,1,579.4,-4.4,10,3,-4.1,11,4,0,0.0,0.0,0,34.5,77.2,103.7,
+Dc,2,s1g60_x28e1_Dc_s1_r2,1,583.8,-3.7,12,3,-3.4,13,4,0,0.0,0.0,0,35.3,80.9,106.3,
+T30,0,s1g60_x28e1_T30_s1,0,553.2,-8.7,28,23,-8.5,28,25,26,684.6,41.1,26,60.6,10.0,135.0,reference only, not plotted: pre-idle 282.5 W, above_idle_kJ not usable
+T30,1,s1g60_x28e1_T30_s1_r2,1,549.6,-9.3,27,24,-9.1,27,25,26,696.6,42.1,26,58.7,38.5,132.3,
+T30,2,s1g60_x28e1_T30_s1_r3,1,553.9,-8.6,29,26,-8.4,29,25,26,688.6,41.1,26,62.3,41.6,133.9,
+T30,3,s1g60_x28e1_T30_s1_r4,1,550.3,-9.2,28,27,-9.0,29,26,26,686.1,42.1,26,61.2,39.8,132.5,

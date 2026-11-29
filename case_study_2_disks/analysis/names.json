@@ -1,0 +1,11 @@
+{
+  "_comment":   "Maps case keys to the wording used in running text (text) and in figure legends and tables (label); {n} is the notice length in sec.",
+  "_T_timer":   30,
+  "L":          {"text": "the baseline without power control", "label": "Baseline"},
+  "T":          {"text": "an idle timer that stands in for the off-the-shelf power manager, then the timer", "label": "Off-the-shelf"},
+  "Ddk":        {"text": "power-level windows", "label": "Power-level windows"},
+  "Ddk_notice": {"text": "power-level windows with {n} sec of notice", "label": "Power-level windows ({n} sec notice)"},
+  "L2":         {"text": "the baseline without power control", "label": "Baseline"},
+  "Comb":       {"text": "combining the tenants' power-level windows", "label": "Combined"},
+  "Uncomb":     {"text": "deciding per tenant", "label": "Per-tenant"}
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+venv/
+results/
+figs/
+fonts/
+case_study_2_disks/hdd/volumes.tsv

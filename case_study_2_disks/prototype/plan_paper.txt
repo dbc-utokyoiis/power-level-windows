@@ -1,0 +1,47 @@
+# One line per run: "trace LABEL TRACE POLICY PROFILES [dispatch.py options]" (run_trace.sh) or
+# "owner LABEL [OWNER_MODE=comb|uncomb] TRACE_A TRACE_B [dispatch.py options]" (run_owner.sh).
+# Runs are executed in this order by run_plan.sh. Lines starting with # are skipped.
+# Exp 2-A: Baseline (policy L), Off-the-shelf with 10 and 30 sec timers (T), Power-level windows (Dd --clairvoyant),
+# and Power-level windows with n sec notice (Dd --notice n).
+# Exp 2-B: Baseline (policy L through the window adapter), Combined (OWNER_MODE=comb), Per-tenant (OWNER_MODE=uncomb).
+trace s1g60_x28e1_L_s1 prototype/traces/s1_g60_n30_seed1_x28.csv L prototype/profiles.json --mpl 2
+trace s1g60_x28e1_L_s1_r2 prototype/traces/s1_g60_n30_seed1_x28.csv L prototype/profiles.json --mpl 2
+trace s1g60_x28e1_L_s1_r3 prototype/traces/s1_g60_n30_seed1_x28.csv L prototype/profiles.json --mpl 2
+trace s1g60_x28e1_T_s1 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2
+trace s1g60_x28e1_T_s1_r2 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2
+trace s1g60_x28e1_T_s1_r3 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2
+trace s1g60_x28e1_Ddk_s1 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --clairvoyant
+trace s1g60_x28e1_Ddk_s1_r2 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --clairvoyant
+trace s1g60_x28e1_Ddk_s1_r3 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --clairvoyant
+trace s1g60_x28e1_T30_s1 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2 --timer 30
+trace s1g60_x28e1_T30_s1_r2 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2 --timer 30
+trace s1g60_x28e1_T30_s1_r3 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2 --timer 30
+trace s1g60_x28e1_T30_s1_r4 prototype/traces/s1_g60_n30_seed1_x28.csv T prototype/profiles.json --mpl 2 --timer 30
+trace s1g60_x28e1_Ddkn0_s1 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --notice 0
+trace s1g60_x28e1_Ddkn20_s1 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --notice 20
+trace s1g60_x28e1_Ddkn40_s1 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --notice 40
+trace s1g60_x28e1_Ddkn70_s1 prototype/traces/s1_g60_n30_seed1_x28.csv Dd prototype/profiles.json --mpl 2 --lam 35 --notice 70
+owner s1g60_x28e2_L2_s1 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy L --mpl 1
+owner s1g60_x28e2_L2_s1_r2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy L --mpl 1
+owner s1g60_x28e2_comb_s1 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_comb_s1_r2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_comb_s1_r3 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s1 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s1_r2 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s1_r3 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed1_x28_A.csv prototype/traces/s1_g60_n30_seed1_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_L2_s2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy L --mpl 1
+owner s1g60_x28e2_L2_s2_r2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy L --mpl 1
+owner s1g60_x28e2_comb_s2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_comb_s2_r2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_comb_s2_r3 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s2 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s2_r2 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s2_r3 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed2_x28_A.csv prototype/traces/s1_g60_n30_seed2_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_L2_s3 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy L --mpl 1
+owner s1g60_x28e2_L2_s3_r2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy L --mpl 1
+owner s1g60_x28e2_comb_s3 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_comb_s3_r2 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_comb_s3_r3 OWNER_MODE=comb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s3 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s3_r2 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1
+owner s1g60_x28e2_uncomb_s3_r3 OWNER_MODE=uncomb prototype/traces/s1_g60_n30_seed3_x28_A.csv prototype/traces/s1_g60_n30_seed3_x28_B.csv --policy Dd --clairvoyant --lam 35 --mpl 1

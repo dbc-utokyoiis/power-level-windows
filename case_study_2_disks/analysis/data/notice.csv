@@ -1,0 +1,10 @@
+# Notice sweep: Ddk (disk only, lambda 35 sec) learns each query notice_s sec before it arrives; inf = every arrival known (--clairvoyant).
+# Same trace and references as exp1.csv: Rq and AC base = mean of the 3 L runs (606.2 kJ); *_B1 = L run 1. One run per notice value; inf has two runs.
+# notice_plot_x: x position (inf drawn at 100). plot_fig4 = 1: plotted.
+notice_s,notice_plot_x,plot_fig4,run,run_dir,ac_pct_vs_Lmean,over_eps02,over_eps05,ac_pct_vs_B1,over_eps02_B1,over_eps05_B1,gate_waits_n,gate_wait_s,gate_wait_max_s,W10,mean_resp_s,above_idle_kJ
+0,0,1,1,s1g60_x28e1_Ddkn0_s1,-10.8,28,23,-10.6,28,25,24,660.2,54.6,22,62.3,32.2
+20,20,1,1,s1g60_x28e1_Ddkn20_s1,-12.1,16,11,-11.9,16,13,23,235.0,32.1,11,40.3,27.9
+40,40,1,1,s1g60_x28e1_Ddkn40_s1,-11.2,3,1,-10.9,6,4,5,39.1,25.5,2,32.6,36.7
+70,70,1,1,s1g60_x28e1_Ddkn70_s1,-11.2,3,0,-11.0,6,3,4,13.0,11.0,1,32.0,35.5
+inf,100,1,1,s1g60_x28e1_Ddk_s1,-11.0,3,0,-10.8,6,3,4,13.5,10.5,1,31.5,36.3
+inf,100,1,2,s1g60_x28e1_Ddk_s1_r2,-11.4,3,0,-11.1,6,3,4,13.0,10.5,1,31.4,34.1
